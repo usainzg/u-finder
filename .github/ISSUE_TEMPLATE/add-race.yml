@@ -1,0 +1,28 @@
+name: Añadir una carrera / Add a race
+description: Propón una carrera de montaña para el calendario
+title: "Carrera: "
+labels: []
+body:
+  - type: input
+    id: name
+    attributes: { label: Nombre / Name }
+    validations: { required: true }
+  - type: input
+    id: dates
+    attributes: { label: Fecha o fechas / Dates, placeholder: "2027-05-08" }
+    validations: { required: true }
+  - type: input
+    id: place
+    attributes: { label: Localidad y provincia / Town and province }
+    validations: { required: true }
+  - type: input
+    id: url
+    attributes: { label: Web oficial / Official site, placeholder: "https://" }
+    validations: { required: true }
+  - type: textarea
+    id: distances
+    attributes:
+      label: Distancias y desnivel / Distances and climb
+      placeholder: |
+        Maratón, 42 km, +2700 m
+        Media, 21 km, +1200 m
