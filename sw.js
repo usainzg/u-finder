@@ -1,5 +1,5 @@
 // Network first, so new races show at once; the last copy is used when offline.
-const CACHE = 'u-finder-1';
+const CACHE = 'u-finder-2';
 const FILES = ['./', 'css/style.css', 'js/app.js', 'js/lib.js', 'js/i18n.js', 'data/races.json', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(

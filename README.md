@@ -5,6 +5,7 @@ Find mountain and trail races in Spain and Andorra, and plan your season.
 **App: https://usainzg.github.io/u-finder/**
 
 - Search by race, town or province; filter by distance, region and month
+- One-tap filter for the Basque Country and Navarre; the app remembers the area you choose
 - Map of every race, and races near you
 - Distances, climb and steepness for each race, with a link to the official site
 - **My season**: save races, pick your distance, see the days between races, export to your calendar or share a link

@@ -1,6 +1,9 @@
 // Pure logic: no DOM, no storage. Covered by tests/lib.test.js.
 
 export const CATEGORIES = ['vertical', 'short', 'medium', 'long', 'ultra'];
+/** One-tap area: the Basque Country and Navarre, which share a federation circuit. */
+export const BASQUE = 'basque';
+const BASQUE_REGIONS = ['Euskadi', 'Navarra'];
 const DAY = 86400000;
 
 /** Category of one distance, or null when its length has not been published. */
@@ -48,7 +51,7 @@ export function filterRaces(races, filters, today, me = null) {
   const cats = filters.cats || new Set();
   const out = races.filter((r) => {
     if (r.end < today) return false;
-    if (filters.region && r.region !== filters.region) return false;
+    if (filters.region === BASQUE ? !BASQUE_REGIONS.includes(r.region) : filters.region && r.region !== filters.region) return false;
     if (filters.month && (r.start.slice(5, 7) > filters.month || r.end.slice(5, 7) < filters.month)) return false;
     if (cats.size && !categoriesOf(r).some((c) => cats.has(c))) return false;
     if (me && filters.radius && kmBetween(me, r) > filters.radius) return false;

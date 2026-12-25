@@ -32,6 +32,11 @@ test('filters combine, and a race over two months matches both', () => {
   assert.deepEqual(run({ cats: new Set(['ultra', 'short']) }), ['x', 'y']);
 });
 
+test('the Basque area covers Euskadi and Navarra only', () => {
+  const rs = ['Euskadi', 'Navarra', 'La Rioja'].map((region) => race({ id: region, region }));
+  assert.deepEqual(ids(lib.filterRaces(rs, { region: lib.BASQUE }, '2027-01-01')).sort(), ['Euskadi', 'Navarra']);
+});
+
 test('near me sorts by distance and respects the radius', () => {
   const me = { lat: 43.26, lon: -2.93 };
   const rs = [race({ id: 'madrid', lat: 40.4168, lon: -3.7038 }), race({ id: 'donostia', lat: 43.32, lon: -1.98 })];

@@ -1,5 +1,5 @@
 import {
-  CATEGORIES, categoryOf, categoriesOf, filterRaces, buildSeason, seasonTotals, toICS,
+  CATEGORIES, BASQUE, categoryOf, categoriesOf, filterRaces, buildSeason, seasonTotals, toICS,
   encodeSeason, decodeSeason, localISO, daysBetween, kmBetween, toUTC,
 } from './lib.js';
 import { strings } from './i18n.js';
@@ -39,7 +39,8 @@ let t = strings[lang];
 const savedPicks = store.get('season', {});
 let picks = savedPicks && typeof savedPicks === 'object' && !Array.isArray(savedPicks) ? savedPicks : {};
 let me = null;
-const filters = { q: '', cats: new Set(), region: '', month: '', radius: 0, sort: 'date' };
+// The area is remembered between visits; every other filter starts empty.
+const filters = { q: '', cats: new Set(), region: String(store.get('region', '')), month: '', radius: 0, sort: 'date' };
 
 /* ---------- formatting ---------- */
 const locale = () => (lang === 'es' ? 'es-ES' : 'en-GB');
@@ -201,7 +202,10 @@ function renderFilters() {
   const upcoming = races.filter((r) => r.end >= today());
   const regions = [...new Set(upcoming.map((r) => r.region))].sort((a, b) => a.localeCompare(b, 'es'));
   $('region').setAttribute('aria-label', t.region);
-  $('region').replaceChildren(option('', t.anyRegion), ...regions.map((r) => option(r, r, r === filters.region)));
+  if (filters.region !== BASQUE && !regions.includes(filters.region)) filters.region = '';
+  $('region').replaceChildren(option('', t.anyRegion), option(BASQUE, t.basque, filters.region === BASQUE), ...regions.map((r) => option(r, r, r === filters.region)));
+  $('basque').textContent = t.basque;
+  $('basque').setAttribute('aria-pressed', String(filters.region === BASQUE));
   const months = [...new Set(upcoming.flatMap((r) => [r.start.slice(5, 7), r.end.slice(5, 7)]))].sort();
   $('month').setAttribute('aria-label', t.month);
   $('month').replaceChildren(option('', t.anyMonth), ...months.map((m) => {
@@ -215,7 +219,14 @@ function renderFilters() {
   $('radius').replaceChildren(option('0', t.anyRadius), ...[50, 100, 200, 400].map((k) => option(k, t.within(k), k === filters.radius)));
   $('clear').textContent = t.clear;
 }
+function setRegion(region) {
+  filters.region = region;
+  store.set('region', region);
+  renderFilters();
+  renderList();
+}
 function clearFilters() {
+  store.set('region', '');
   Object.assign(filters, { q: '', cats: new Set(), region: '', month: '', radius: 0, sort: 'date' });
   me = null;
   $('q').value = '';
@@ -397,7 +408,8 @@ function applyLanguage() {
 /* ---------- start ---------- */
 $('lang').addEventListener('click', () => { lang = lang === 'es' ? 'en' : 'es'; store.set('lang', lang); applyLanguage(); route(); });
 $('q').addEventListener('input', (e) => { filters.q = e.target.value; renderList(); });
-$('region').addEventListener('change', (e) => { filters.region = e.target.value; renderList(); });
+$('region').addEventListener('change', (e) => setRegion(e.target.value));
+$('basque').addEventListener('click', () => setRegion(filters.region === BASQUE ? '' : BASQUE));
 $('month').addEventListener('change', (e) => { filters.month = e.target.value; renderList(); });
 $('radius').addEventListener('change', (e) => { filters.radius = +e.target.value; renderList(); });
 $('near').addEventListener('click', locate);
